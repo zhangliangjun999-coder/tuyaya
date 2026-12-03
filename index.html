@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大帅短剧工坊</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">帅</span><strong>大帅短剧工坊</strong></div>
+  <div class="top-actions"><span id="connection" class="connection"></span><button id="setup" hidden>连接浩量</button><span id="current-user"></span><button id="logout" data-action="logout" hidden>退出</button></div>
+</header>
+<div class="layout" hidden>
+  <nav id="rail" class="rail" aria-label="工作台导航"></nav>
+  <aside id="drawer" class="drawer" aria-label="工作台侧栏">
+    <div class="sidehead"><strong id="drawer-title">项目</strong><button id="close-drawer" data-action="close-drawer" aria-label="收起侧栏">×</button></div>
+    <div id="drawer-body"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<section id="login-page" class="login-page" hidden>
+  <form id="login-form" class="card login-card">
+    <h1 id="login-title">登录工作台</h1><p class="hint" id="login-message"></p>
+    <label>账号<input name="name" autocomplete="username" required maxlength="48"></label>
+    <label>密码<input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+    <button id="login-submit" class="primary">登录</button><p id="login-status" class="danger" role="status"></p>
+  </form>
+</section>
+<dialog id="new-project">
+<form id="new-form">
+<h2>新建短剧项目</h2>
+<label>项目名称<input name="title" required maxlength="120" autofocus></label>
+<label>画幅<select name="ratio"><option value="9:16">9:16 竖屏</option><option value="16:9">16:9 横屏</option></select></label>
+<div class="row"><button type="button" id="close-new">取消</button><button class="primary">创建项目</button></div>
+</form>
+</dialog>
+<dialog id="setup-dialog">
+<form id="setup-form">
+<h2>连接浩量 API</h2>
+<p class="hint">输入浩量 API Key。密钥验证后会加密保存，本机服务重启后会自动恢复连接。仅管理员可以更换密钥。</p>
+<label>浩量 API Key<input id="platform-key" name="key" type="password" required autocomplete="off" maxlength="512"></label>
+<p id="setup-status" class="hint" role="status"></p>
+<div class="row"><button type="button" id="close-setup">关闭</button><button class="primary" id="check-setup">连接并检查</button></div>
+</form>
+</dialog>
+<dialog id="new-asset-dialog"><form id="asset-form"><h2>新增资产</h2>
+<label>资产类型<select name="type" id="new-asset-type"><option>角色</option><option>场景</option><option>道具</option></select></label>
+<label>名称<input name="name" maxlength="80" required></label><label>设定<textarea name="description" maxlength="2000"></textarea></label>
+<label>生成提示词<textarea name="prompt" maxlength="7000"></textarea></label><button class="primary">新增资产</button>
+<button type="button" id="cancel-new-asset">取消</button></form></dialog><dialog id="shot-assets-dialog" aria-labelledby="shot-assets-title"><form id="shot-assets-form"></form></dialog><dialog id="grants-dialog"><form id="grants-form"></form></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body></html>
+
+
